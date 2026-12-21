@@ -1,0 +1,55 @@
+{
+  "source": "github",
+  "revision": "07e2a0aa1e165107ca46c5574489d253bc8a7ccb",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "repository",
+      "outcome": "Copied source application at recorded revision; original design retained; environment/generated files belong to this project",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "repository",
+      "outcome": "Original training schema applied with RLS and private owner sessions",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "repository",
+      "outcome": "All 187 bundled rules imported and counted; original 10 exam ranges restored",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "auth identities",
+      "source": "repository",
+      "outcome": "Anonymous sessions created through original flow, private access verified across two sessions",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "math formatting",
+      "source": "repository",
+      "outcome": "Original 40 tests plus 9 regressions pass; 18,700 generated questions checked",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "verification",
+      "source": "repository",
+      "outcome": "Desktop 1280px and mobile 390px; all content routes, real quizzes, results, favorites and solutions checked",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "prior private records and identities",
+      "source": "not included in GitHub",
+      "outcome": "No original user export supplied; no access to prior attempts/favorites or anonymous identities",
+      "status": "blocked",
+      "next_action": "Requires export from original project if historical data must be transferred"
+    }
+  ]
+}

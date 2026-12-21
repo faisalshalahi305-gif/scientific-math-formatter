@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Preserve the imported TanStack Start training app and shared MathContent/math-format presentation layer so every training surface uses the same scientific notation.
+- Use Lovable Cloud for the imported schema and anonymous owner-scoped training sessions; source credentials and repository metadata never carry over.
