@@ -37,7 +37,7 @@ export function ScientificCalculator() {
     {open && <div className="calculator-body">
       <div className="calculator-mode"><span>SCIENTIFIC</span><button type="button" aria-label="وحدة الزوايا" onClick={() => setAngle(angle === 'DEG' ? 'RAD' : 'DEG')}>{angle}</button></div>
       <div className="calculator-screen" dir="ltr">
-        <input ref={input} aria-label="عملية الحاسبة" value={expression} autoComplete="off" spellCheck={false} onChange={e => { setExpression(e.target.value); setResult(null); setError(''); }} onKeyDown={e => { if (e.key === 'Enter') equals(); }} placeholder="0"/>
+        <input ref={input} aria-label="عملية الحاسبة" value={expression} readOnly inputMode="none" autoComplete="off" spellCheck={false} placeholder="0"/>
         <output aria-label="نتيجة الحاسبة" aria-live="polite">{error || (result === null ? '0' : calculatorResult(result, asFraction))}</output>
       </div>
       <div className="calculator-scientific-keys" dir="ltr">{scientificKeys.map(([label, value, name]) => <button type="button" key={name} aria-label={name} onClick={() => insert(value)}>{label}</button>)}</div>
