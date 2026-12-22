@@ -13,7 +13,7 @@ export function Scratchpad({ drawing, onChange }: { drawing: Drawing; onChange: 
   const [color, setColor] = useState(colors[0]!.value);
   const [size, setSize] = useState(3);
   const [expanded, setExpanded] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const [clearConfirm, setClearConfirm] = useState(false);
   const pointers = useRef(new Map<number, Point>());
   const active = useRef<number | null>(null);
@@ -100,7 +100,7 @@ export function Scratchpad({ drawing, onChange }: { drawing: Drawing; onChange: 
   return <section className={`scratchpad ${expanded ? 'scratchpad-expanded' : ''}`} aria-label="مسودة الحساب">
     <div className="scratchpad-heading"><div><h3>مسودة الحساب</h3><p>اكتب واحسب هنا، دون تغيير إجابتك</p></div><div className="scratchpad-heading-actions">
       <button type="button" className="scratch-tool" aria-label={expanded ? 'تصغير المسودة' : 'توسيع المسودة'} onClick={() => { setExpanded(!expanded); setCollapsed(false); }}>{expanded ? <Minimize2 size={18}/> : <Maximize2 size={18}/>}</button>
-      <button type="button" className="scratch-tool" aria-label={collapsed ? 'إظهار المسودة' : 'إخفاء المسودة'} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>{collapsed ? <ChevronDown size={18}/> : <ChevronUp size={18}/>}</button>
+      <button type="button" className="scratch-tool" aria-label={collapsed ? 'إظهار المسودة' : 'إخفاء المسودة'} aria-expanded={!collapsed} onClick={() => { setCollapsed(!collapsed); setExpanded(false); }}>{collapsed ? <ChevronDown size={18}/> : <ChevronUp size={18}/>}</button>
     </div></div>
     {!collapsed && <>
       <div className="scratchpad-paper"><canvas ref={canvas} aria-label="لوحة الكتابة والحساب" data-testid="scratchpad-canvas" data-strokes={drawing.strokes.length} data-scale={drawing.view.scale} data-x={drawing.view.x} data-y={drawing.view.y} className={`scratchpad-canvas scratchpad-${tool}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}/>{!drawing.strokes.length && <div className="scratchpad-placeholder" aria-hidden="true"><Pencil size={26}/><span>مساحة أفكارك وحساباتك</span><small>اختر القلم وابدأ الكتابة</small></div>}</div>

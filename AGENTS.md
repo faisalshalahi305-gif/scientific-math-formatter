@@ -32,3 +32,4 @@ use the editor.
 ## Architecture
 - Preserve the imported TanStack Start training app and shared MathContent/math-format presentation layer so every training surface uses the same scientific notation.
 - Use Lovable Cloud for the imported schema and anonymous owner-scoped training sessions; source credentials and repository metadata never carry over.
+- Use Math.js with a restricted arithmetic expression tree for the quiz scientific calculator; keep its calculation state separate from quiz answers and the question generator.
