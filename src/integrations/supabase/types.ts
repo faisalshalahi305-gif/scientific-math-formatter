@@ -21,6 +21,7 @@ export type Database = {
           finished: boolean
           id: string
           owner_id: string
+          question_times: NonNullable<Json>
           questions: NonNullable<Json>
           score: number
           slot: number | null
@@ -33,6 +34,7 @@ export type Database = {
           finished?: boolean
           id?: string
           owner_id: string
+          question_times?: NonNullable<Json>
           questions: NonNullable<Json>
           score?: number
           slot?: number | null
@@ -44,6 +46,7 @@ export type Database = {
           finished?: boolean
           id?: string
           owner_id?: string
+          question_times?: NonNullable<Json>
           questions?: NonNullable<Json>
           score?: number
           slot?: number | null
@@ -259,7 +262,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      find_seen_training_questions: {
+        Args: { p_texts: string[] }
+        Returns: Json
+      }
+      get_training_insights: { Args: Record<PropertyKey, never>; Returns: Json }
+      record_question_progress: {
+        Args: {
+          p_answer?: number
+          p_attempt_id: string
+          p_question_id: string
+          p_seconds?: number
+        }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

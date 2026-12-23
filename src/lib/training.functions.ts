@@ -4,7 +4,7 @@ import { privateSession } from './auth';
 import { checked } from './data.server';
 import { readRules, readAttempt } from './training.server';
 import { generateBatch, grade } from './generator';
-import { attemptSchema, questionSchema } from './model';
+import { attemptSchema, questionSchema, questionTimesSchema } from './model';
 import { countsError, distributionError, distributionSchema, equalCounts, type ExamDistribution } from './exam-distribution';
 
 export const getRules = createServerFn({ method: 'GET' }).middleware([privateSession])
@@ -127,14 +127,20 @@ export const getAttempt = createServerFn({ method: 'GET' }).middleware([privateS
   .handler(async ({ context, data }) => readAttempt(context.db, context.userId, data.id));
 
 export const answerAttempt = createServerFn({ method: 'POST' }).middleware([privateSession])
-  .inputValidator(data => z.object({ id: z.string().uuid(), questionId: z.string().uuid(), answer: z.number().int().min(0).max(3) }).parse(data))
+  .inputValidator(data => z.object({ id: z.string().uuid(), questionId: z.string().uuid(), answer: z.number().int().min(0).max(3), seconds: z.number().int().min(0).max(86400).optional() }).parse(data))
   .handler(async ({ context, data }) => {
     const attempt = await readAttempt(context.db, context.userId, data.id);
     if (attempt.finished) throw new Error('انتهت هذه المحاولة.');
     if (!attempt.questions.some(question => question.id === data.questionId)) throw new Error('السؤال غير موجود.');
-    const answers = { ...attempt.answers, [data.questionId]: data.answer };
-    checked(await context.db.from('attempts').update({ answers }).eq('id', attempt.id).eq('owner_id', context.userId).eq('finished', false));
-    return { answers };
+    const progress = checked(await context.db.rpc('record_question_progress', { p_attempt_id: data.id, p_question_id: data.questionId, p_answer: data.answer, ...(data.seconds !== undefined ? { p_seconds: data.seconds } : {}) }));
+    return z.object({ answers: attemptSchema.shape.answers, question_times: questionTimesSchema }).parse(progress);
+  });
+
+export const saveQuestionTime = createServerFn({ method: 'POST' }).middleware([privateSession])
+  .inputValidator(data => z.object({ id: z.string().uuid(), questionId: z.string().uuid(), seconds: z.number().int().min(0).max(86400) }).parse(data))
+  .handler(async ({ context, data }) => {
+    checked(await context.db.rpc('record_question_progress', { p_attempt_id: data.id, p_question_id: data.questionId, p_seconds: data.seconds }));
+    return { ok: true };
   });
 
 export const finishAttempt = createServerFn({ method: 'POST' }).middleware([privateSession])

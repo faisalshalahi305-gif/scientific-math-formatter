@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CustomRouteImport } from './routes/custom'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as MasteryRouteImport } from './routes/mastery'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as ExamSlotRouteImport } from './routes/exam.$slot'
 import { Route as QuizIdRouteImport } from './routes/quiz.$id'
@@ -36,6 +37,11 @@ const FavoritesRoute = FavoritesRouteImport.update({
 const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MasteryRoute = MasteryRouteImport.update({
+  id: '/mastery',
+  path: '/mastery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RulesRoute = RulesRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/custom': typeof CustomRoute
   '/favorites': typeof FavoritesRoute
   '/history': typeof HistoryRoute
+  '/mastery': typeof MasteryRoute
   '/rules': typeof RulesRoute
   '/exam/$slot': typeof ExamSlotRoute
   '/quiz/$id': typeof QuizIdRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/custom': typeof CustomRoute
   '/favorites': typeof FavoritesRoute
   '/history': typeof HistoryRoute
+  '/mastery': typeof MasteryRoute
   '/rules': typeof RulesRoute
   '/exam/$slot': typeof ExamSlotRoute
   '/quiz/$id': typeof QuizIdRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/custom': typeof CustomRoute
   '/favorites': typeof FavoritesRoute
   '/history': typeof HistoryRoute
+  '/mastery': typeof MasteryRoute
   '/rules': typeof RulesRoute
   '/exam/$slot': typeof ExamSlotRoute
   '/quiz/$id': typeof QuizIdRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/custom'
     | '/favorites'
     | '/history'
+    | '/mastery'
     | '/rules'
     | '/exam/$slot'
     | '/quiz/$id'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/custom'
     | '/favorites'
     | '/history'
+    | '/mastery'
     | '/rules'
     | '/exam/$slot'
     | '/quiz/$id'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/custom'
     | '/favorites'
     | '/history'
+    | '/mastery'
     | '/rules'
     | '/exam/$slot'
     | '/quiz/$id'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   CustomRoute: typeof CustomRoute
   FavoritesRoute: typeof FavoritesRoute
   HistoryRoute: typeof HistoryRoute
+  MasteryRoute: typeof MasteryRoute
   RulesRoute: typeof RulesRoute
   ExamSlotRoute: typeof ExamSlotRoute
   QuizIdRoute: typeof QuizIdRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mastery': {
+      id: '/mastery'
+      path: '/mastery'
+      fullPath: '/mastery'
+      preLoaderRoute: typeof MasteryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rules': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   CustomRoute: CustomRoute,
   FavoritesRoute: FavoritesRoute,
   HistoryRoute: HistoryRoute,
+  MasteryRoute: MasteryRoute,
   RulesRoute: RulesRoute,
   ExamSlotRoute: ExamSlotRoute,
   QuizIdRoute: QuizIdRoute,

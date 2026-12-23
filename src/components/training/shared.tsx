@@ -32,6 +32,7 @@ const nav = [
   { to: '/', label: 'لوحة التدريب', icon: LayoutDashboard },
   { to: '/custom', label: 'اختبار على قواعد محددة', icon: ListChecks },
   { to: '/rules', label: 'القواعد', icon: ListOrdered },
+  { to: '/mastery', label: 'مصفوفة الإتقان', icon: ListChecks },
   { to: '/favorites', label: 'الأسئلة المفضلة', icon: Star },
   { to: '/history', label: 'سجل المحاولات', icon: History },
 ] as const;

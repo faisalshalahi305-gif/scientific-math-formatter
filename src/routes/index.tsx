@@ -4,6 +4,7 @@ import { Shell, useDashboard, Loading, ErrorNotice } from '@/components/training
 import { MathValue } from '@/components/training/MathContent';
 import { arabic, metadata } from '@/lib/model';
 import { isConfiguredDistribution } from '@/lib/exam-distribution';
+import { HomeInsights } from '@/components/training/TrainingInsights';
 
 export const Route = createFileRoute('/')({
   head: () => metadata('لوحة التدريب', 'مساحتك الشخصية للتدريب على قواعد القدرات الكمية.'),
@@ -38,6 +39,7 @@ function Home() {
       <Stat icon={ChartNoAxesCombined} title="محاولات مكتملة" value={dashboard?.finishedCount ?? 0} note="كل محاولة تحكي تقدّمك" />
       <Stat icon={Star} title="أسئلة مفضلة" value={dashboard?.favoriteCount ?? 0} note="أسئلتك المهمة، في مكان واحد" />
     </section>
+    <HomeInsights />
     <section className="section-heading"><div><h2>اختباراتك التدريبية <span className="count-badge">١٠ اختبارات</span></h2><p>حدّد قواعد كل اختبار وتوزيع أسئله بنفسك، ثم تدرّب بأسئلة جديدة كل مرة.</p></div><span className="subtle-label"><Settings2 size={15} />إعدادات محفوظة تلقائياً</span></section>
     <div className="exams-grid">{Array.from({ length: 10 }, (_, index) => {
       const slot = index + 1;

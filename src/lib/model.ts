@@ -7,6 +7,7 @@ export const ruleSchema = z.object({ id:z.string().uuid(), number:z.number().int
 export type Rule = z.infer<typeof ruleSchema>;
 export const questionSchema = z.object({ id:z.string().uuid(), ruleId:z.string().uuid(), ruleNumber:z.number(), ruleTitle:z.string(), text:z.string(), options:z.array(z.string()).length(4), correct:z.number().int().min(0).max(3), solution:z.string(), original:z.string(), sourceMethod:z.string(), page:z.number(), expression:z.string(), answer:z.number() });
 export type Question = z.infer<typeof questionSchema>;
-export const attemptSchema=z.object({id:z.string().uuid(),title:z.string(),questions:z.array(questionSchema),answers:z.record(z.string(),z.number().int().min(0).max(3)),finished:z.boolean(),score:z.number(),created_at:z.string()});
+export const questionTimesSchema=z.record(z.string(),z.number().int().min(0).max(86400));
+export const attemptSchema=z.object({id:z.string().uuid(),title:z.string(),questions:z.array(questionSchema),answers:z.record(z.string(),z.number().int().min(0).max(3)),question_times:questionTimesSchema.default({}),finished:z.boolean(),score:z.number(),created_at:z.string()});
 export type Attempt=z.infer<typeof attemptSchema>;
 export function metadata(title:string,description:string) { return {meta:[{title:`${title} | منصة إتقان القواعد`},{name:'description',content:description},{property:'og:title',content:`${title} | منصة إتقان القواعد`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}; }

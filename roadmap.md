@@ -10,3 +10,8 @@
 
 - [x] Start scratchpads collapsed and move previous/next controls above the question.
 - [x] Add a standard scientific calculator below the scratchpad and verify its calculations.
+
+- [ ] Add private completed-attempt mastery aggregates and atomic question-time storage.
+- [ ] Add weakness practice, mastery matrix, score trend and single-rule practice.
+- [ ] Add instant rule search, silent timing and verified quick-solution guidance.
+- [ ] Test training rules, exercise the complete flow on phone and desktop, and commit.
